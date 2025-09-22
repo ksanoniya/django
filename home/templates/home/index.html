@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Landing — Kalash</title>
+  <meta name="description" content="Ek clean aur responsive HTML landing page." />
+  
+  <style>
+    /* Basic modern reset */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071021 0%, #0b1020 100%);color:#e6eef8}
+    a{color:var(--accent);text-decoration:none}
+
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+
+    header{display:flex;justify-content:space-between;align-items:center}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    .btn{background:var(--accent);padding:10px 14px;border-radius:10px;color:white;font-weight:600;border:0;cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px}
+    .lead{font-size:34px;line-height:1.05;margin:0 0 14px}
+    .sub{color:var(--muted);margin-bottom:20px}
+    .cards{display:flex;gap:12px}
+    .card{background:var(--card);padding:14px;border-radius:12px;min-width:120px}
+
+    /* mock browser */
+    .preview{background:linear-gradient(180deg,#061427,#082034);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.03)}
+    .browser-top{display:flex;gap:6px;align-items:center;padding:6px}
+    .dot{width:12px;height:12px;border-radius:50%;background:#ff5f56;box-shadow:0 0 0 6px rgba(0,0,0,0.25) inset}
+    .browser-content{height:260px;border-radius:8px;background:linear-gradient(180deg,#071227,#05111f);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:34px}
+    .feature{background:var(--glass);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .feature h4{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    /* Contact */
+    .contact{margin-top:32px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;display:flex;gap:18px;align-items:center}
+    .contact form{flex:1;display:flex;gap:10px;flex-direction:column}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+
+    footer{margin-top:36px;padding:12px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .preview{order:-1}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">K</div>
+        <div>
+          <div style="font-weight:700">Kalash.dev</div>
+          <div class="muted" style="font-size:12px">Clean landing template</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <button class="btn" onclick="alert('Demo button — customise kar le bhai')">Get Started</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 class="lead">Ek simple aur modern HTML page — seedha kaam ke liye.</h1>
+          <p class="sub">Responsive layout, minimal styles, aur ek chhota contact form. Copy-paste kar aur customise kar le. Koi npm ya build step nahi.</p>
+
+          <div class="cards">
+            <div class="card">
+              <strong>Fast</strong>
+              <div class="muted" style="font-size:13px">Zero dependencies</div>
+            </div>
+            <div class="card">
+              <strong>Responsive</strong>
+              <div class="muted" style="font-size:13px">Mobile-friendly</div>
+            </div>
+          </div>
+
+          <div class="features" id="features" style="margin-top:22px">
+            <div class="feature">
+              <h4>Clean HTML</h4>
+              <p class="muted">Aasan structure — samajhke edit kar lega.</p>
+            </div>
+            <div class="feature">
+              <h4>No build</h4>
+              <p class="muted">Seedha browser me khol ke dekh.</p>
+            </div>
+            <div class="feature">
+              <h4>Form</h4>
+              <p class="muted">Basic client-side validation included.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview">
+          <div class="browser-top">
+            <div class="dot"></div>
+            <div class="dot" style="background:#ffbd2e"></div>
+            <div class="dot" style="background:#27c93f"></div>
+          </div>
+          <div class="browser-content">
+            <div style="text-align:center">
+              <div style="font-weight:700;font-size:18px">Live preview</div>
+              <div class="muted" style="margin-top:6px">Replace this with your screenshot or image.</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="contact" id="contact">
+        <div style="flex:0 0 260px">
+          <h3 style="margin:0 0 8px">Get in touch</h3>
+          <p class="muted" style="font-size:13px">Send a quick message — response jaldi aayega (agar tu professional bane to).</p>
+        </div>
+
+        <form onsubmit="return handleSubmit(event)">
+          <input type="text" id="name" placeholder="Tera naam" required />
+          <input type="email" id="email" placeholder="Email" required />
+          <textarea id="message" rows="4" placeholder="Message" required></textarea>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Send</button>
+            <div class="muted" style="font-size:13px">No spam, bas real messages.</div>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with ❤️ by Kalash.dev — tweak kar le as you like.
+    </footer>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg){
+        alert('Please fill all fields bro');
+        return false;
+      }
+      // Basic email check
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+        alert('Invalid email — the usual');
+        return false;
+      }
+      // Demo behaviour: show a friendly message
+      alert('Message sent! (demo) — Name: ' + name);
+      // Reset form
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
